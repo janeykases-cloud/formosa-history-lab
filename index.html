@@ -156,6 +156,276 @@ button:disabled{cursor:default}.button:disabled{background:#dce5dc;color:#435d52
 .wand-cast{animation:cast-wand .62s ease-out}
 @keyframes cast-wand{0%,100%{transform:rotate(0) scale(1)}31%{transform:rotate(-30deg) scale(1.25)}64%{transform:rotate(26deg) scale(1.16)}}
 @media(max-width:740px){.shore-cards.grid.two{grid-template-columns:1fr}}
+
+.shore-knowledge { margin-top: 1.35rem; }
+.shore-knowledge > h3 { font-size: 1.26rem; }
+.shore-knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+  margin-top: .75rem;
+}
+.shore-knowledge h4 { margin: 0 0 .68rem; font-size: 1.09rem; }
+.shore-knowledge-figure { display: grid; gap: .45rem; margin: 0 0 .75rem; }
+.shore-knowledge-figure figcaption {
+  margin: 0;
+  color: #285248;
+  font-weight: 700;
+}
+.shore-sketch {
+  --shore-sea: #88bcc0;
+  --shore-sky: #dbebdf;
+  --shore-sand: #dfb685;
+  --shore-silt: #ce9464;
+  --shore-ink: #254e47;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #a0b8a9;
+  border-radius: 9px;
+  min-height: 130px;
+  color: #23443a;
+}
+.shore-play {
+  justify-self: start;
+  min-height: 44px;
+  padding: .4rem .65rem;
+  border: 1px solid #829d8d;
+  border-radius: 7px;
+  color: #245449;
+  background: #fffdf6;
+  font-size: .87rem;
+  font-weight: 750;
+}
+.shore-play:hover { background: #dfede5; }
+.shore-play span { margin-right: .2em; font-size: .76em; }
+.shore-tag {
+  position: absolute;
+  display: inline-block;
+  padding: 0 .3em;
+  border-radius: 4px;
+  background: #fffdf2;
+  color: #25443c;
+  font-size: .72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.shore-crossing { background: linear-gradient(var(--shore-sky) 50%, var(--shore-sea) 50%); }
+.shore-ground {
+  position: absolute;
+  inset: 0;
+  background: var(--shore-sand);
+  clip-path: polygon(0 98%, 32% 92%, 59% 76%, 73% 59%, 84% 47%, 100% 46%, 100% 100%, 0 100%);
+}
+.shore-big-boat, .shore-skiff { position: absolute; top: 50%; height: 16px; z-index: 1; }
+.shore-big-boat { left: 12%; width: 23%; }
+.shore-big-boat::before, .shore-skiff::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: #77452f;
+  clip-path: polygon(0 0, 100% 0, 79% 100%, 18% 100%);
+}
+.shore-big-boat i {
+  position: absolute;
+  bottom: 94%;
+  left: 44%;
+  width: 3px;
+  height: 44px;
+  background: #674b34;
+}
+.shore-big-boat i::before, .shore-big-boat i::after {
+  position: absolute;
+  content: "";
+  bottom: 4px;
+  width: 26px;
+  height: 36px;
+  background: #fff2d1;
+  clip-path: polygon(96% 0, 94% 98%, 0 100%);
+}
+.shore-big-boat i::before { right: 2px; }
+.shore-big-boat i::after {
+  left: 2px;
+  width: 20px;
+  height: 27px;
+  background: #efce97;
+  transform: scaleX(-1);
+}
+.shore-skiff { left: 51%; width: 13%; height: 8px; }
+.shore-skiff i {
+  position: absolute;
+  bottom: 100%;
+  left: 28%;
+  width: 40%;
+  height: 7px;
+  border: 1px solid #77452f;
+  background: #f1ce8a;
+}
+.shore-route {
+  position: absolute;
+  top: 61%;
+  left: 37%;
+  width: 36%;
+  border-top: 2px dashed var(--shore-ink);
+}
+.shore-route::after {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid var(--shore-ink);
+  border-right: 2px solid var(--shore-ink);
+  transform: rotate(45deg);
+}
+.shore-tag-deep { left: 8%; bottom: 10%; }
+.shore-tag-shallow { right: 4%; bottom: 10%; }
+.shore-crossing.is-playing .shore-skiff { animation: shore-transfer 2.8s ease-in-out forwards; }
+@keyframes shore-transfer {
+  from { left: 34%; }
+  to { left: 71%; }
+}
+
+.shore-trade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(27px, 13%, 64px) minmax(0, 1fr);
+  align-items: center;
+  padding: .6rem .35rem;
+  background: linear-gradient(var(--shore-sky) 60%, #f3dcb6 60%);
+}
+.shore-trade-party { display: grid; justify-items: center; text-align: center; font-size: .76rem; line-height: 1.35; }
+.shore-trade-party strong { font-size: .83rem; }
+.shore-goods { display: flex; align-items: end; justify-content: center; gap: 5px; height: 39px; margin: 3px 0 6px; }
+.shore-goods i { position: relative; display: block; width: 25px; height: 23px; }
+.shore-goods .shore-pot {
+  width: 25px;
+  height: 16px;
+  margin-bottom: 2px;
+  border-top: 3px solid #31524f;
+  border-radius: 3px 3px 9px 9px;
+  background: #59736d;
+}
+.shore-pot::before {
+  position: absolute;
+  inset: -10px 4px 0;
+  content: "";
+  height: 12px;
+  border: 2px solid #31524f;
+  border-radius: 10px 10px 0 0;
+}
+.shore-goods .shore-jar {
+  width: 20px;
+  height: 26px;
+  background: linear-gradient(#915536 35%, #e8b77d 35% 48%, #bd794e 48%);
+  clip-path: polygon(29% 0, 71% 0, 72% 25%, 98% 43%, 89% 85%, 68% 100%, 32% 100%, 11% 85%, 2% 43%, 28% 25%);
+}
+.shore-goods .shore-hide {
+  background: #ad7952;
+  clip-path: polygon(6% 4%, 43% 22%, 57% 22%, 94% 4%, 86% 43%, 70% 57%, 93% 95%, 59% 86%, 50% 100%, 41% 86%, 7% 95%, 30% 57%, 14% 43%);
+}
+.shore-goods .shore-meat {
+  width: 22px;
+  height: 16px;
+  margin-bottom: 2px;
+  border: 2px solid #9b4d3b;
+  border-radius: 72% 45% 52% 44%;
+  background: radial-gradient(ellipse at 68% 51%, #ffe9c6 0 24%, #c97f64 27% 100%);
+  transform: rotate(-24deg);
+}
+.shore-trade-arrows { display: grid; gap: 13px; padding: 0 2px; }
+.shore-trade-arrows span {
+  position: relative;
+  height: 2px;
+  margin: 0 2px;
+  background: var(--shore-ink);
+}
+.shore-trade-arrows span::after {
+  position: absolute;
+  top: -3px;
+  right: 0;
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid var(--shore-ink);
+  border-right: 2px solid var(--shore-ink);
+  transform: rotate(45deg);
+}
+.shore-trade-arrows .shore-exchange-left { transform: scaleX(-1); }
+.shore-trade-arrows i {
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0;
+  background: #af5736;
+}
+.shore-trade.is-playing .shore-trade-arrows i { animation: shore-exchange 1.3s ease-in-out 2; }
+@keyframes shore-exchange {
+  0% { opacity: 0; left: 0; }
+  15%, 85% { opacity: 1; }
+  100% { opacity: 0; left: calc(100% - 5px); }
+}
+
+.shore-lagoon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) .9em minmax(0, 1fr);
+  align-items: center;
+  gap: .25em;
+  padding: .55rem .35rem;
+  background: #eaf0e2;
+}
+.shore-era { display: grid; gap: .27em; text-align: center; font-size: .73rem; line-height: 1.3; }
+.shore-era-arrow { padding-top: .85em; text-align: center; font-weight: 800; }
+.shore-section {
+  position: relative;
+  height: 80px;
+  overflow: hidden;
+  border: 1px solid #a6bbae;
+  border-radius: 5px;
+  background: linear-gradient(var(--shore-sky) 44%, var(--shore-sea) 44% 88%, var(--shore-sand) 88%);
+}
+.shore-bar, .shore-bank, .shore-fill { position: absolute; bottom: 0; }
+.shore-bar {
+  left: 19%;
+  width: 22%;
+  height: 66%;
+  background: var(--shore-sand);
+  clip-path: polygon(0 100%, 41% 0, 66% 0, 100% 100%);
+}
+.shore-bank {
+  right: 0;
+  width: 28%;
+  height: 77%;
+  background: var(--shore-sand);
+  clip-path: polygon(0 100%, 54% 19%, 100% 0, 100% 100%);
+}
+.shore-fill {
+  left: 32%;
+  width: 55%;
+  height: 64%;
+  background: repeating-linear-gradient(0deg, var(--shore-silt) 0 5px, var(--shore-sand) 5px 10px);
+  clip-path: polygon(0 100%, 10% 48%, 40% 35%, 76% 16%, 100% 0, 100% 100%);
+  transform-origin: bottom;
+}
+.shore-water-tag { left: 43%; top: 49%; }
+.shore-land-tag { left: 43%; top: 19%; }
+.shore-bar-label { position: absolute; top: 8%; left: 9%; font-size: .63rem; font-weight: 700; }
+.shore-lagoon.is-playing .shore-fill { animation: shore-deposit 2s ease-out both; }
+.shore-lagoon.is-playing .shore-land-tag { animation: shore-show-land 2s linear both; }
+@keyframes shore-deposit { from { transform: scaleY(.05); } to { transform: scaleY(1); } }
+@keyframes shore-show-land { 0%, 72% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (min-width: 741px) and (max-width: 1000px) {
+  .shore-knowledge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .shore-knowledge-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shore-play { display: none; }
+}
 </style>
 </head>
 <body>
@@ -573,6 +843,104 @@ function nextStation(id) {
   return `<a class="button" href="#${slug}">到${routes.find(route=>route.id===slug).station}</a>`;
 }
 
+const shoreKnowledge = [
+  {
+    label: "大帆船留在水深的地方，小船把貨送到沙岸。",
+    button: "看小船怎麼接駁",
+    diagram: `
+      <div class="shore-sketch shore-crossing" aria-hidden="true">
+        <span class="shore-ground"></span>
+        <span class="shore-big-boat"><i></i></span>
+        <span class="shore-route"></span>
+        <span class="shore-skiff"><i></i></span>
+        <span class="shore-tag shore-tag-deep">深水</span>
+        <span class="shore-tag shore-tag-shallow">淺沙岸</span>
+      </div>`
+  },
+  {
+    label: "雙方各拿出物品，換取自己需要的東西。",
+    button: "看物品怎麼交換",
+    diagram: `
+      <div class="shore-sketch shore-trade" aria-hidden="true">
+        <div class="shore-trade-party">
+          <strong>漢人商人</strong>
+          <div class="shore-goods"><i class="shore-pot"></i><i class="shore-jar"></i></div>
+          <span>鐵鍋、陶器</span>
+        </div>
+        <div class="shore-trade-arrows">
+          <span class="shore-exchange-right"><i></i></span>
+          <span class="shore-exchange-left"><i></i></span>
+        </div>
+        <div class="shore-trade-party">
+          <strong>原住民族</strong>
+          <div class="shore-goods"><i class="shore-hide"></i><i class="shore-meat"></i></div>
+          <span>鹿皮、鹿肉</span>
+        </div>
+      </div>`
+  },
+  {
+    label: "河流帶來泥沙。泥沙長期堆積，部分潟湖慢慢變成陸地。",
+    button: "看泥沙怎麼堆積",
+    diagram: `
+      <div class="shore-sketch shore-lagoon" aria-hidden="true">
+        <div class="shore-era">
+          <strong>早期</strong>
+          <div class="shore-section">
+            <span class="shore-bar"></span><span class="shore-bank"></span>
+            <span class="shore-tag shore-water-tag">潟湖</span>
+            <span class="shore-bar-label">沙洲</span>
+          </div>
+        </div>
+        <span class="shore-era-arrow">→</span>
+        <div class="shore-era">
+          <strong>長期堆積後</strong>
+          <div class="shore-section shore-section-later">
+            <span class="shore-bar"></span><span class="shore-bank"></span>
+            <span class="shore-fill"></span>
+            <span class="shore-tag shore-land-tag">陸地</span>
+          </div>
+        </div>
+      </div>`
+  }
+];
+
+function lessonKnowledgeHTML(lesson) {
+  if (lesson.id !== "lesson1") {
+    return `<div class="practice-list grid two">${lesson.cards.map(([title,text,page])=>
+      `<article class="info-card"><p class="page-ref">${page}</p><h3>${title}</h3><p>${text}</p></article>`
+    ).join("")}</div>`;
+  }
+
+  return `<section class="shore-knowledge" aria-labelledby="shore-knowledge-title">
+    <h3 id="shore-knowledge-title">讀一讀知識卡</h3>
+    <div class="shore-knowledge-grid">
+      ${lesson.cards.map(([title,text,page],index)=>{
+        const {diagram,label,button} = shoreKnowledge[index];
+        return `<article class="info-card">
+          <p class="page-ref">${page}</p><h4>${title}</h4>
+          <figure class="shore-knowledge-figure">
+            ${diagram}
+            <figcaption>${label}</figcaption>
+            <button type="button" class="shore-play"><span aria-hidden="true">▶</span> ${button}</button>
+          </figure>
+          <p>${text}</p>
+        </article>`;
+      }).join("")}
+    </div>
+  </section>`;
+}
+
+function setupShoreKnowledge() {
+  for (const button of $$(".shore-play")) {
+    const diagram = $(".shore-sketch", button.closest("figure"));
+    button.addEventListener("click", ()=>{
+      diagram.classList.remove("is-playing");
+      void diagram.offsetWidth;
+      diagram.classList.add("is-playing");
+    });
+  }
+}
+
 function renderLesson(lesson) {
   const root = $(`[data-screen="${lesson.id}"]`);
   const [caseTitle, caseText, caseSource, caseQuestion] = lesson.case;
@@ -583,7 +951,7 @@ function renderLesson(lesson) {
     <section class="panel"><h2>聚焦｜找課本線索</h2>
       ${lesson.id==="lesson1"?shoreEvidenceHTML():""}<p>${lesson.look}</p>
       <div class="grid ${lesson.visuals.length===2?"two":"three"}">${lesson.visuals.map(figureHTML).join("")}</div>
-      <div class="practice-list grid two">${lesson.cards.map(([title,text,page])=>`<article class="info-card"><p class="page-ref">${page}</p><h3>${title}</h3><p>${text}</p></article>`).join("")}</div>
+      ${lessonKnowledgeHTML(lesson)}
     </section>
     <section class="panel tool-panel"><div class="tool-title"><h2>組織｜${toolNames[lesson.tool]}</h2></div><div id="tool-${lesson.id}"></div></section>
     <section class="panel"><h2>用線索做三題</h2><div class="practice-list">${lesson.tasks.map((task,index)=>taskHTML(task,lesson.id+"-"+index)).join("")}</div></section>
@@ -899,6 +1267,7 @@ $("#warmups").innerHTML=warmups.map((task,i)=>taskHTML(task,"warm-"+i)).join("")
 warmups.forEach((task,i)=>activateTask(task,"warm-"+i));
 lessons.forEach(renderLesson);
 setupShoreEvidence();
+setupShoreKnowledge();
 setupCause();
 setupTimeline();
 setupPerspectives();
